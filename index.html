@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>VITA·CLINIC — Medical Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --bg2:#EFF6FF; --card:#FFFFFF; --ink:#1E293B; --muted:#64748B; --line:#DBEAFE;
+  --green:#0B4F9E; --green2:#0A3D78; --mint:#DBEAFE; --mint2:#EFF6FF; --red:#B42318;
+  --sky:#38BDF8; --skysoft:#E0F2FE;
+  --radius:20px; --pill:999px;
+  --shadow:0 10px 30px rgba(11,79,158,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0B1220; --bg2:#0F1B2E; --card:#132238; --ink:#F1F5F9; --muted:#94A3B8; --line:#1E3A5F; --mint:#1E3A5F; --mint2:#16283F; --skysoft:#12314F; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--green)} button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.serif{font-family:"Newsreader",Georgia,serif}
+/* utility + header */
+.utility{background:var(--green2);color:#DBEAFE;font-size:12px}
+.utility .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:5px;padding-bottom:5px}
+.utility a{color:#fff;text-decoration:none;font-weight:600}
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:800;letter-spacing:.03em;font-size:28px;text-decoration:none;color:var(--ink);white-space:nowrap;line-height:1}
+.logo b{color:var(--green)}
+.logo small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:3px}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+nav.main a:hover{background:var(--mint2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;font-size:15px;padding:12px 22px;border-radius:var(--pill);text-decoration:none;transition:.15s}
+.btn-primary{background:var(--green);color:#fff}.btn-primary:hover{background:var(--green2)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-light{background:#fff;color:var(--green2)}
+.btn-sm{padding:9px 16px;font-size:14px;min-height:40px}
+.btn-header-book{padding:6px 13px;font-size:13px;min-height:34px;gap:6px;border-radius:999px;box-shadow:none}
+.btn-header-book .btn-icon{width:15px;height:15px}
+/* hero */
+.hero{padding:44px 0 10px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(38px,5.2vw,62px);line-height:1.02;margin:10px 0 14px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:0 0 22px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--green)}
+.hero-img{border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--muted)}
+.hero-meta strong{color:var(--ink)}
+/* trust band */
+.trust{margin:20px 0 4px;background:var(--mint2);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.trust div{padding:9px 14px;border-right:1px solid var(--line)}
+.trust div:last-child{border-right:0}
+.trust b{display:inline;font-size:15px;font-family:"Public Sans",sans-serif;font-weight:800;color:var(--green2)}
+.trust span{font-size:12px;color:var(--muted);margin-left:5px}
+/* sections */
+section.block{padding:52px 0 8px}
+.sec-head{max-width:680px;margin-bottom:22px}
+.sec-head h2{font-family:"Newsreader",serif;font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:6px 0 8px}
+.sec-head p{color:var(--muted);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{color:var(--muted);margin:0;font-size:15px}
+.icon{width:46px;height:46px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px}
+.icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;color:var(--green)}
+@media (prefers-color-scheme: dark){.icon svg{color:#93C5FD}.explore-card .icon svg{color:#fff}}
+.svc{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;position:relative;overflow:hidden;padding:26px 24px;border-radius:24px;background:var(--card);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.svc::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--green)}
+.svc:hover{border-color:var(--green);box-shadow:0 10px 24px rgba(11,79,158,.10);transform:translateY(-2px)}
+.svc .icon{width:54px;height:54px;border-radius:50%;background:var(--mint2);font-size:26px;box-shadow:inset 0 0 0 1px var(--line)}
+.svc .icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;color:var(--green)}
+@media (prefers-color-scheme: dark){.svc .icon svg{color:#93C5FD}}
+.svc h3{font-size:19px}
+.svc .price{margin-top:14px;font-weight:800;color:var(--green2);font-size:13px;display:inline-block;background:var(--mint);padding:6px 12px;border-radius:999px}
+@media (prefers-color-scheme: dark){.svc .price{color:#BFDBFE}}
+@media (prefers-reduced-motion: reduce){.svc{transition:none}.svc:hover{transform:none}}
+/* triage */
+.triage{background:var(--green2);color:#EAF4EE;border-radius:28px;padding:28px}
+.triage h2{color:#fff;margin-top:0}
+.triage select{width:100%;padding:12px 14px;border-radius:12px;border:0;font:inherit;background:#fff;color:#1E293B}
+.triage-result{margin-top:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;display:none}
+.triage-result.show{display:block}
+/* doctors */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px;min-height:40px}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.searchbox{flex:1;min-width:200px}
+.searchbox input{width:100%;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.doc{display:flex;gap:16px;align-items:flex-start}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--mint);color:var(--green2);display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.doc .meta{font-size:14px;color:var(--muted)}
+.doc .avail{font-size:13px;font-weight:700;color:var(--green);background:var(--mint2);display:inline-block;padding:4px 10px;border-radius:999px;margin-top:8px}
+.stars{color:var(--green);font-size:14px}
+/* booking */
+.booking{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.step{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--bg2);color:var(--muted)}
+.step.on{background:var(--green);color:#fff}
+.step.done{background:var(--mint);color:var(--green2)}
+.opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:14px;text-align:left;cursor:pointer;font:inherit}
+.opt small{display:block;color:var(--muted);margin-top:2px}
+.opt.sel{border-color:var(--green);background:var(--mint2);outline:2px solid var(--mint)}
+.slot-grid{display:flex;gap:8px;flex-wrap:wrap}
+.slot{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600;min-height:40px}
+.slot.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.slot:disabled{opacity:.35;cursor:not-allowed}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.booking-nav{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.confirm{background:var(--mint2);border:1px solid var(--mint);border-radius:16px;padding:20px}
+.refcode{font-size:26px;font-weight:800;letter-spacing:.06em;color:var(--green2)}
+/* insurance */
+.ins-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ins-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.ins-item span{color:var(--green);font-weight:800}
+/* faq */
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:700;padding:16px 18px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq .body{padding:0 18px 16px;color:var(--muted)}
+/* testimonials */
+.testi{font-family:"Newsreader",serif;font-size:21px;line-height:1.4}
+.testi-who{font-family:"Public Sans",sans-serif;font-size:14px;color:var(--muted);margin-top:12px}
+/* locations */
+.loc h3{margin-top:0}
+.loc .hours{font-size:14px;color:var(--muted);margin-top:10px}
+.loc .hours div{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:5px 0}
+/* emergency */
+.emergency{margin:52px 0 0;background:#FDECEA;border:1px solid #F3C2BC;color:#7A1F16;border-radius:20px;padding:20px 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media (prefers-color-scheme: dark){.emergency{background:#2A1714;border-color:#5A2A22;color:#F3B8AF}}
+footer{margin-top:56px;background:var(--green2);color:#BFDBFE;padding:40px 0 28px}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;font-size:14px}
+footer li{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--green2);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;box-shadow:var(--shadow);transition:.25s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}.grid3,.opt-grid,.ins-list{grid-template-columns:1fr 1fr}
+  .trust{grid-template-columns:1fr 1fr}.trust div{border-bottom:1px solid var(--line)}
+  footer .cols{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+}
+@media(max-width:560px){.grid3,.grid2,.opt-grid,.ins-list{grid-template-columns:1fr}}
+
+/* --- Multi-page views --- */
+.page{display:none}
+.page.active{display:block;animation:pageIn .28s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.page.active{animation:none}}
+nav.main a.active{background:var(--green);color:#fff}
+nav.main a.active:hover{background:var(--green2)}
+.page-head{padding:38px 0 6px}
+.page-head h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:8px 0 10px;letter-spacing:-.01em}
+.page-head h1 em{font-style:italic;color:var(--green)}
+.page-head p{color:var(--muted);max-width:62ch;margin:0;font-size:17px}
+.mobile-nav{display:none}
+.explore-card{text-decoration:none;color:inherit;display:block}
+.explore-card:hover{border-color:var(--green);box-shadow:var(--shadow)}
+.explore-card .go{margin-top:14px;font-weight:700;color:var(--green);font-size:14px;display:inline-flex;align-items:center;gap:7px}
+.explore-card .icon{background:var(--green);color:#fff}
+.explore-card .icon svg{color:#fff}
+/* --- Stethoscope niche symbol on buttons --- */
+.btn{position:relative;overflow:hidden}
+.btn-icon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.btn-sm .btn-icon{width:17px;height:17px}
+.btn > span{position:relative;z-index:1}
+
+.logo{display:inline-flex;align-items:center;gap:12px}
+.logo-mark{width:56px;height:56px;border-radius:50%;background:var(--card);color:var(--green);display:grid;place-items:center;flex:none;border:1.2px solid var(--green);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--green),0 4px 14px rgba(11,79,158,.12)}
+.logo-mark svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.02;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){
+  nav.main{display:none}
+  .mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+  .mobile-nav::-webkit-scrollbar{display:none}
+  .mobile-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card)}
+  .mobile-nav a.active{background:var(--green);color:#fff;border-color:var(--green)}
+  header.site .wrap{flex-wrap:wrap}
+}
+
+/* --- Home: services entry band --- */
+.svc-entry{background:var(--green2);border-radius:28px;padding:34px 30px;color:#EAF3FE;box-shadow:0 10px 28px rgba(10,61,120,.16);position:relative;overflow:hidden}
+
+.svc-entry h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(26px,3.2vw,36px);color:#fff;margin:6px 0 8px;line-height:1.12}
+.svc-entry p{margin:0 0 16px;max-width:56ch;color:#D6E9FB}
+.svc-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;position:relative;z-index:1}
+.svc-pills span{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.svc-entry .btn{position:relative;z-index:1}
+/* --- Floating glowing chatbot --- */
+.chat-fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:120;width:62px;height:62px;min-height:62px;border-radius:50%;border:1.5px solid rgba(11,79,158,.28);background:var(--green);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(11,79,158,.10),0 0 18px rgba(11,79,158,.16),0 14px 28px rgba(10,61,120,.32);animation:chatFloat 3.8s ease-in-out infinite;will-change:transform}
+.chat-fab svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.chat-fab .chat-dot{position:absolute;top:0;right:0;width:14px;height:14px;border-radius:50%;background:var(--green2);border:2px solid #fff}
+@keyframes chatFloat{0%,100%{transform:translateY(0);box-shadow:0 0 0 3px rgba(11,79,158,.10),0 0 16px rgba(11,79,158,.14),0 12px 24px rgba(10,61,120,.28)}50%{transform:translateY(-7px);box-shadow:0 0 0 4px rgba(11,79,158,.14),0 0 22px rgba(11,79,158,.20),0 22px 34px rgba(10,61,120,.30)}}
+@media (prefers-reduced-motion: reduce){.chat-fab{animation:none}}
+.chat-panel{position:fixed;right:20px;bottom:94px;z-index:121;width:min(362px,calc(100vw - 24px));max-height:min(540px,calc(100dvh - 120px));background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 0 0 1px rgba(11,79,158,.06),0 0 20px rgba(11,79,158,.10),0 24px 50px rgba(11,30,55,.22);display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{background:var(--green2);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px}
+.chat-head .chat-ava{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);display:grid;place-items:center;flex:none}
+.chat-head .chat-ava svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.chat-head b{font-size:15px;display:block;line-height:1.2}
+.chat-head span{font-size:12px;color:#BFDBFE}
+.chat-close{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;width:34px;height:34px;min-height:34px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1}
+.chat-body{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;background:var(--bg);flex:1}
+.chat-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-line}
+.chat-msg.bot{background:var(--mint2);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:5px;align-self:flex-start}
+.chat-msg.me{background:var(--green);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.chat-msg .chat-link{display:inline-flex;margin-top:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer;min-height:34px;align-items:center;gap:6px}
+.chat-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px 4px;background:var(--bg)}
+.chat-chip{border:1.5px solid var(--green);color:var(--green);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+@media (prefers-color-scheme: dark){.chat-chip{color:#93C5FD;border-color:#93C5FD}}
+.chat-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.chat-form button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer;min-height:44px}
+@media(max-width:560px){.chat-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.chat-panel{right:12px;bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+/* --- Dark-mode text fixes for the blue palette --- */
+@media (prefers-color-scheme: dark){
+  .logo-mark{color:#93C5FD;border-color:#93C5FD;background:transparent;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px #93C5FD,0 4px 14px rgba(0,0,0,.25)}
+  .trust b{color:#93C5FD}
+  .refcode{color:#93C5FD}
+  .doc .avail{color:#BFDBFE}
+  a{color:#7FB3E8}
+  .btn-primary,.btn-light,.chip.active,nav.main a.active,.mobile-nav a.active{color:#fff}
+  .svc .price{color:#BFDBFE}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* --- Entrance gate (simple, VERITAS-style) --- */
+body.gate-locked{overflow:hidden}
+body:not(.entered) .chat-fab,body:not(.entered) .chat-panel{display:none!important}
+#gate{position:fixed;inset:0;z-index:200;background:#F4F9FF;display:flex;align-items:center;justify-content:center;padding:28px 20px;overflow:hidden;transition:transform .72s cubic-bezier(.22,1,.36,1);will-change:transform}
+@media (prefers-color-scheme: dark){#gate{background:#0B1220}}
+#gate.gone{display:none}
+#gate.open{transform:translateY(-102%);pointer-events:none}
+.gate-inner{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:520px;width:100%}
+@keyframes gateRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.gate-inner>*{animation:gateRise .78s cubic-bezier(.22,1,.36,1) both}
+.gate-inner>*:nth-child(1){animation-delay:.02s}
+.gate-inner>*:nth-child(2){animation-delay:.12s}
+.gate-inner>*:nth-child(3){animation-delay:.22s}
+.gate-inner>*:nth-child(4){animation-delay:.32s}
+.gate-brand{display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--ink)}
+.gate-brand .logo-mark{width:84px;height:84px}
+.gate-brand .logo-mark svg{width:40px;height:40px}
+.gate-name{font-weight:800;letter-spacing:.03em;font-size:clamp(34px,9vw,46px);line-height:1;white-space:nowrap}
+.gate-name b{color:var(--green)}
+.gate-name small{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:7px}
+.gate-headline{font-family:"Newsreader",Georgia,serif;font-size:clamp(19px,5vw,23px);line-height:1.35;color:var(--muted);margin:22px 0 0;max-width:34ch}
+.gate-btn{width:104px;height:104px;min-height:104px;border-radius:50%;border:1.2px solid rgba(255,255,255,.85);background:var(--green);color:#fff;cursor:pointer;display:grid;place-items:center;margin:38px auto 0;box-shadow:inset 0 0 0 5px var(--green),inset 0 0 0 6.5px rgba(255,255,255,.9),inset 0 0 0 8px rgba(255,255,255,.28),0 0 0 4px rgba(11,79,158,.10),0 0 22px rgba(11,79,158,.16),0 12px 28px rgba(10,61,120,.22);transition:background .15s ease;animation:gateRise .78s cubic-bezier(.22,1,.36,1) .22s both,gatePulse 3.6s ease-in-out 1.15s infinite}
+@keyframes gatePulse{0%,100%{box-shadow:inset 0 0 0 5px var(--green),inset 0 0 0 6.5px rgba(255,255,255,.9),inset 0 0 0 8px rgba(255,255,255,.28),0 0 0 4px rgba(11,79,158,.10),0 0 22px rgba(11,79,158,.16),0 12px 28px rgba(10,61,120,.22)}50%{box-shadow:inset 0 0 0 5px var(--green),inset 0 0 0 6.5px rgba(255,255,255,.9),inset 0 0 0 8px rgba(255,255,255,.28),0 0 0 7px rgba(11,79,158,.07),0 0 30px rgba(11,79,158,.22),0 12px 28px rgba(10,61,120,.22)}}
+.gate-btn svg{width:50px;height:50px;fill:none;stroke:currentColor;stroke-width:1.12;stroke-linecap:round;stroke-linejoin:round;animation:gateIconBreathe 3.6s ease-in-out 1.15s infinite}
+@keyframes gateIconBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.gate-btn:hover{background:var(--green2)}
+.gate-btn:focus-visible{outline:3px solid var(--green2);outline-offset:4px}
+.gate-tap{margin:16px 0 0;font-size:13.5px;color:var(--muted)}
+@media(max-width:560px){
+  .gate-brand .logo-mark{width:74px;height:74px}
+  .gate-brand .logo-mark svg{width:35px;height:35px}
+  .gate-btn{width:96px;height:96px;min-height:96px;margin-top:32px}
+  .gate-btn svg{width:46px;height:46px}
+}
+@media (prefers-reduced-motion: reduce){#gate{transition:none}.gate-btn{transition:none}.gate-inner>*,.gate-btn,.gate-btn svg{animation:none}}
+</style>
+</head>
+<body class="gate-locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="icon-stetho" viewBox="0 0 24 24"><circle cx="5.2" cy="2.9" r="1.15"/><circle cx="14.8" cy="2.9" r="1.15"/><path d="M5.2 4.05v3.7a4.8 4.8 0 0 0 9.6 0V4.05"/><path d="M10 12.55v3.2a3.6 3.6 0 0 0 3.6 3.6h1.15a3.6 3.6 0 0 0 3.6-3.6v-1.55"/><circle cx="18.35" cy="16.5" r="2.3"/><circle cx="18.35" cy="16.5" r="0.95"/></symbol>
+<symbol id="icon-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></symbol>
+<symbol id="icon-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.4l5.5-2.9v9l-5.5-2.9"/></symbol>
+<symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20.2S4.5 15.4 4.5 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7.5 2.9c0 5.5-7.5 10.3-7.5 10.3Z"/><path d="M7 12h2.8l1.2-2.2 1.8 4 1.2-1.8H17"/></symbol>
+<symbol id="icon-skin" viewBox="0 0 24 24"><path d="M4 8.5c2.7-2 5.3-2 8 0s5.3 2 8 0"/><path d="M4 12.5c2.7-2 5.3-2 8 0s5.3 2 8 0"/><path d="M4 16.5c2.7-2 5.3-2 8 0s5.3 2 8 0"/></symbol>
+<symbol id="icon-child" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9.9v.4M15 9.9v.4"/><path d="M8.5 14.2a4.6 4.6 0 0 0 7 0"/></symbol>
+<symbol id="icon-mental" viewBox="0 0 24 24"><path d="M12 19.5c-4.8 0-7.5-2.6-8-6 2.8.2 5 1.4 6.2 3.2-1-2.6-.6-5.6 1.8-7.7 2.4 2.1 2.8 5.1 1.8 7.7 1.2-1.8 3.4-3 6.2-3.2-.5 3.4-3.2 6-8 6Z"/></symbol>
+<symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9.8 3h4.4"/><path d="M10.5 3v5.2L5.6 17a2.3 2.3 0 0 0 2 3.5h8.8a2.3 2.3 0 0 0 2-3.5L13.5 8.2V3"/><path d="M8 14.5h8"/></symbol>
+<symbol id="icon-womens" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M8.8 17.8h6.4"/></symbol>
+<symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 4v-4h-1A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8.5 9.3h7M8.5 12.4h4"/></symbol>
+<symbol id="icon-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12V20l-2-1.4L14 20l-2-1.4L10 20l-2-1.4L6 20Z"/><path d="M9 8h6M9 11.5h6"/></symbol>
+<symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 4.2L21.5 20h-19Z"/><path d="M12 10v4.4M12 17.1v.4"/></symbol>
+<symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+
+<!-- ENTRANCE GATE -->
+<div id="gate" role="dialog" aria-label="VITA Clinic entrance — tap the stethoscope to enter">
+  <div class="gate-inner">
+    <div class="gate-brand" aria-hidden="true"><span class="logo-mark"><svg aria-hidden="true"><use href="#icon-stetho"></use></svg></span><span class="gate-name">VITA<b>·</b>CLINIC<small>Premium Medical Care</small></span></div>
+    <p class="gate-headline">Healthcare that feels human, booked in a minute.</p>
+    <button class="gate-btn" id="gateBtn" type="button" aria-label="Enter VITA Clinic"><svg aria-hidden="true"><use href="#icon-stetho"></use></svg></button>
+    <p class="gate-tap">Tap the stethoscope to enter</p>
+  </div>
+</div>
+
+<div class="utility"><div class="wrap">
+  <span>3 clinics · Same-day appointments · Virtual visits 7 days a week</span>
+  <span><a href="tel:+18005550142">(800) 555-0142</a> &nbsp;·&nbsp; <a href="#visit" data-nav="visit">Patient Portal</a> &nbsp;·&nbsp; <a href="#visit" data-nav="visit">Forms</a> &nbsp;·&nbsp; <a href="#services" data-nav="services">Insurance</a></span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="#home" data-nav="home"><span class="logo-mark"><svg aria-hidden="true"><use href="#icon-stetho"></use></svg></span><span>VITA<b>·</b>CLINIC<small>Premium Medical Care</small></span></a>
+  <nav class="main" aria-label="Main">
+    <a href="#home" data-nav="home">Home</a><a href="#services" data-nav="services">Services</a><a href="#doctors" data-nav="doctors">Doctors</a><a href="#visit" data-nav="visit">Locations &amp; Contact</a>
+  </nav>
+  <a class="btn btn-primary btn-header-book" href="#book" data-nav="book" style="margin-left:auto"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>Book an Appointment</span></a>
+  <nav class="mobile-nav" aria-label="Pages">
+    <a href="#home" data-nav="home">Home</a><a href="#services" data-nav="services">Services</a><a href="#doctors" data-nav="doctors">Doctors</a><a href="#book" data-nav="book">Book</a><a href="#visit" data-nav="visit">Locations &amp; Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="page" id="page-home">
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Primary &amp; specialist care · Est. 2012</div>
+      <h1>Healthcare that feels <em>human</em>, booked in a minute.</h1>
+      <p class="lead">Same-day and next-day appointments, doctors who listen, clear prices before you visit, and your records, results and refills in one simple portal. In clinic or on video — your choice.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#book" data-nav="book"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>Book an Appointment</span></a>
+        <a class="btn btn-ghost" href="#doctors" data-nav="doctors"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>Find a Doctor</span></a>
+      </div>
+      <div class="hero-meta">
+        <span>Rated <strong>4.9 / 5</strong> · 3,695 patient reviews</span>
+        <span><strong>Same-day</strong> slots today</span>
+        <span><strong>30+</strong> insurance plans accepted</span>
+      </div>
+    </div>
+    <div class="hero-img"><img src="assets/hero.webp" alt="A VITA Clinic doctor talking warmly with a patient in a bright, calm consultation room"/></div>
+  </div>
+
+  <div class="trust" role="list" aria-label="Clinic highlights">
+    <div role="listitem"><b>12 min</b><span>Average wait in clinic</span></div>
+    <div role="listitem"><b>24 / 7</b><span>Virtual urgent care &amp; messaging</span></div>
+    <div role="listitem"><b>18</b><span>Doctors &amp; specialists on staff</span></div>
+    <div role="listitem"><b>$99 / yr</b><span>Optional membership — labs &amp; messaging included</span></div>
+  </div>
+</div></div>
+
+
+<!-- EXPLORE (home only) -->
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Explore VITA</div><h2>Everything in its own place</h2><p>Each part of the clinic has its own page — services and prices, the doctor directory, booking, and locations &amp; contact.</p></div>
+  <div class="grid3">
+    <a class="card explore-card" href="#services" data-nav="services"><div class="icon"><svg class="btn-icon" style="width:24px;height:24px;color:#fff" aria-hidden="true"><use href="#icon-stetho"></use></svg></div><h3>Services &amp; prices</h3><p>All nine services in plain words, each with its self-pay price — plus the symptom guide that points you to the right care.</p><span class="go">View services →</span></a>
+    <a class="card explore-card" href="#doctors" data-nav="doctors"><div class="icon"><svg class="btn-icon" style="width:24px;height:24px;color:#fff" aria-hidden="true"><use href="#icon-stetho"></use></svg></div><h3>Find a doctor</h3><p>Search 8 doctors by name or specialty, filter by clinic, and book from the profile.</p><span class="go">Meet the doctors →</span></a>
+    <a class="card explore-card" href="#visit" data-nav="visit"><div class="icon"><svg class="btn-icon" style="width:24px;height:24px;color:#fff" aria-hidden="true"><use href="#icon-stetho"></use></svg></div><h3>Locations &amp; contact</h3><p>Three clinics with hours and directions, the patient portal, forms and the FAQ.</p><span class="go">Plan your visit →</span></a>
+  </div>
+</div></section>
+
+<!-- SERVICES ENTRY (home) -->
+<section class="block"><div class="wrap">
+  <div class="svc-entry">
+    <div class="eyebrow" style="color:#93C5FD">Our services</div>
+    <h2>All your care, one tap away</h2>
+    <p>From everyday check-ups to heart, skin and children's care — open the Services page to see every service in plain words, with its self-pay price shown up front.</p>
+    <div class="svc-pills"><span>Annual Wellness Visit</span><span>Primary Care Visit</span><span>Virtual Visit</span><span>Heart &amp; Cardiology</span><span>Skin &amp; Dermatology</span><span>Children &amp; Family</span><span>+ 3 more</span></div>
+    <a class="btn btn-light" href="#services" data-nav="services"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>View All Services →</span></a>
+  </div>
+</div></section>
+
+<!-- HELP / SYMPTOM GUIDE (end of home) -->
+<section class="block" style="padding-bottom:56px"><div class="wrap">
+  <div class="triage">
+    <div class="eyebrow" style="color:#93C5FD">Not sure where to go?</div>
+    <h2 class="serif" style="font-size:30px">Tell us what you feel — we will point you to the right care.</h2>
+    <p style="margin:0 0 16px;color:#D6E9FB;max-width:58ch">No need to guess which service fits. Pick what is bothering you and we will suggest the right visit — in clinic, on video, or emergency care if it cannot wait.</p>
+    <label for="symptomSelHome" style="font-weight:600;font-size:14px">What is bothering you today?</label>
+    <select id="symptomSelHome" style="margin-top:8px">
+      <option value="">Choose a symptom…</option>
+      <option value="virtual">Cold, flu, cough or sore throat</option>
+      <option value="virtual">Rash, allergies or a skin concern</option>
+      <option value="clinic">Back, joint or muscle pain</option>
+      <option value="clinic">Stomach pain, fever over 2 days, or an infection</option>
+      <option value="clinic">I need a check-up, screening or vaccination</option>
+      <option value="urgent">Chest pain, trouble breathing, or a serious injury</option>
+    </select>
+    <div class="triage-result" id="triageResultHome"></div>
+    <p style="margin:16px 0 0;font-size:14px;color:#BFDBFE">Prefer to browse first? <a href="#services" data-nav="services" style="color:#fff;font-weight:700">See all services &amp; prices →</a></p>
+  </div>
+</div></section>
+</div><!-- /page-home -->
+
+<div class="page" id="page-services">
+<div class="page-head"><div class="wrap"><div class="eyebrow">Services</div><h1>Care, in <em>plain words</em> — prices up front.</h1><p>Tap any service to start booking it. Every price is shown before you confirm — no surprises afterwards. Not sure which care you need? Use the symptom guide at the bottom of this page.</p></div></div>
+<!-- SERVICES -->
+<section class="block" id="services"><div class="wrap">
+  <div class="grid3" id="serviceGrid"></div>
+</div></section>
+
+<!-- TRIAGE -->
+<section class="block"><div class="wrap">
+  <div class="triage">
+    <div class="eyebrow" style="color:#93C5FD">Not sure where to go?</div>
+    <h2 class="serif" style="font-size:30px">Tell us what you feel — we will point you to the right care.</h2>
+    <label for="symptomSel" style="font-weight:600;font-size:14px">What is bothering you today?</label>
+    <select id="symptomSel" style="margin-top:8px">
+      <option value="">Choose a symptom…</option>
+      <option value="virtual">Cold, flu, cough or sore throat</option>
+      <option value="virtual">Rash, allergies or a skin concern</option>
+      <option value="clinic">Back, joint or muscle pain</option>
+      <option value="clinic">Stomach pain, fever over 2 days, or an infection</option>
+      <option value="clinic">I need a check-up, screening or vaccination</option>
+      <option value="urgent">Chest pain, trouble breathing, or a serious injury</option>
+    </select>
+    <div class="triage-result" id="triageResult"></div>
+  </div>
+</div></section>
+</div><!-- /page-services -->
+
+<div class="page" id="page-doctors">
+<div class="page-head"><div class="wrap"><div class="eyebrow">Our doctors</div><h1>Find <em>your</em> doctor.</h1><p>Search by name or specialty, filter by clinic, and book straight from the profile.</p></div></div>
+
+<!-- DOCTORS -->
+<section class="block" id="doctors"><div class="wrap">
+  <div class="filters">
+    <div class="searchbox"><input id="docSearch" type="search" placeholder="Search doctors or specialties — e.g. heart, skin, children…" aria-label="Search doctors"/></div>
+    <button class="chip active" data-loc="all">All clinics</button>
+    <button class="chip" data-loc="Downtown">Downtown</button>
+    <button class="chip" data-loc="Riverside">Riverside</button>
+    <button class="chip" data-loc="Virtual">Virtual</button>
+  </div>
+  <div class="grid2" id="docGrid"></div>
+  <p id="docEmpty" class="hidden" style="color:var(--muted)">No doctor matches that search. Try a specialty like “Primary Care” or clear the clinic filter.</p>
+</div></section>
+</div><!-- /page-doctors -->
+
+<div class="page" id="page-book">
+<div class="page-head"><div class="wrap"><div class="eyebrow">Book online</div><h1>Book an <em>appointment</em>.</h1><p>Four short steps. You will get a booking reference at the end, plus a calendar file to download. The insurance checker is on this page too, so you can confirm your plan first.</p></div></div>
+
+<!-- BOOKING -->
+<section class="block" id="book"><div class="wrap">
+  <div class="booking" id="bookingBox">
+    <div class="steps">
+      <span class="step on" data-stepdot="1">1 · Service &amp; doctor</span>
+      <span class="step" data-stepdot="2">2 · Date &amp; time</span>
+      <span class="step" data-stepdot="3">3 · Your details</span>
+      <span class="step" data-stepdot="4">4 · Confirmed</span>
+    </div>
+
+    <div data-pane="1">
+      <div class="field"><label for="bkService">Service</label><select id="bkService"></select></div>
+      <div class="field"><label>Doctor</label><div class="opt-grid" id="bkDoctors"></div></div>
+      <div class="field"><label>Visit type</label>
+        <div class="slot-grid" id="bkVisit">
+          <button type="button" class="slot sel" data-v="In clinic">In clinic</button>
+          <button type="button" class="slot" data-v="Video visit">Video visit</button>
+        </div>
+      </div>
+    </div>
+
+    <div data-pane="2" class="hidden">
+      <div class="field"><label>Date — next 14 days</label><div class="slot-grid" id="bkDates"></div></div>
+      <div class="field"><label>Time</label><div class="slot-grid" id="bkTimes"></div></div>
+      <p style="font-size:14px;color:var(--muted)">Greyed-out times are already taken. Video visits run 7 days a week, 8:00–20:00.</p>
+    </div>
+
+    <div data-pane="3" class="hidden">
+      <div class="grid2">
+        <div class="field"><label for="bkName">Full name *</label><input id="bkName" autocomplete="name" placeholder="e.g. Sara Ahmed"/></div>
+        <div class="field"><label for="bkPhone">Phone *</label><input id="bkPhone" type="tel" autocomplete="tel" placeholder="e.g. 0300 1234567"/></div>
+      </div>
+      <div class="field"><label for="bkEmail">Email</label><input id="bkEmail" type="email" autocomplete="email" placeholder="you@example.com"/></div>
+      <div class="field"><label for="bkNote">Anything the doctor should know? (optional)</label><textarea id="bkNote" rows="3" placeholder="Symptoms, medicines you take, allergies…"></textarea></div>
+      <div class="field"><label for="bkIns">Insurance</label><select id="bkIns"></select></div>
+    </div>
+
+    <div data-pane="4" class="hidden">
+      <div class="confirm">
+        <div class="eyebrow">Appointment confirmed</div>
+        <p style="margin:8px 0 4px">Your booking reference</p>
+        <div class="refcode" id="cfRef">VITA-0000</div>
+        <p id="cfSummary" style="margin:10px 0"></p>
+        <p style="font-size:14px;color:var(--muted);margin:0">Please arrive 10 minutes early with your ID and insurance card. For a video visit, your joining link is sent by text message 15 minutes before the appointment. Need to change it? Call <a href="tel:+18005550142">(800) 555-0142</a> with your reference.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-primary btn-sm" id="icsBtn" type="button"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>Add to Calendar (.ics)</span></button>
+          <button class="btn btn-ghost btn-sm" id="againBtn" type="button"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>Book another appointment</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-nav" id="bkNav">
+      <button class="btn btn-ghost" id="bkBack" type="button">← Back</button>
+      <button class="btn btn-primary" id="bkNext" type="button"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>Continue →</span></button>
+    </div>
+  </div>
+</div></section>
+
+<!-- INSURANCE -->
+<section class="block" id="insurance"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Insurance &amp; costs</div><h2>Check your plan before you book</h2><p>Type your insurer below. Self-pay prices are printed on every service card above — and our membership is a flat $99/year if you have no cover.</p></div>
+  <div class="searchbox" style="max-width:520px"><input id="insSearch" type="search" placeholder="Search your insurance — e.g. Aetna, Cigna, United…" aria-label="Search insurance plans"/></div>
+  <div class="ins-list" id="insList"></div>
+  <p id="insEmpty" class="hidden" style="color:var(--muted);margin-top:14px">We could not find that plan in the list. Call <a href="tel:+18005550142">(800) 555-0142</a> — we add new plans every month, and self-pay is always available.</p>
+</div></section>
+</div><!-- /page-book -->
+
+<div class="page" id="page-visit">
+<div class="page-head"><div class="wrap"><div class="eyebrow">Locations &amp; contact</div><h1>Plan your <em>visit</em>.</h1><p>Three clinics, one shared record — plus the patient portal, forms, opening hours and answers to common questions, all in one place.</p><p style="margin-top:12px">Questions? Call <a href="tel:+18005550142"><strong>(800) 555-0142</strong></a> or email <a href="mailto:hello@vitaclinic.example">hello@vitaclinic.example</a>.</p></div></div>
+
+<!-- WHY US -->
+<section class="block" id="about"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Why VITA</div><h2>A clinic built around the patient, not the paperwork</h2></div>
+  <div class="grid3">
+    <div class="card"><div class="icon"><svg aria-hidden="true"><use href="#icon-clock"></use></svg></div><h3>On time, every time</h3><p>Appointments start when they should. If we ever run more than 15 minutes late, your visit fee is on us.</p></div>
+    <div class="card"><div class="icon"><svg aria-hidden="true"><use href="#icon-chat"></use></svg></div><h3>Answers in hours, not days</h3><p>Message your care team in the portal and get a reply the same working day — results explained in plain words.</p></div>
+    <div class="card"><div class="icon"><svg aria-hidden="true"><use href="#icon-receipt"></use></svg></div><h3>Prices up front</h3><p>Every service lists its self-pay price, and insured patients get an estimate before the visit. No surprise bills.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><div class="testi">“I booked at 9 in the morning, was seen at lunch, and my results were in the portal by dinner — explained like a human wrote them.”</div><div class="testi-who">Rated 5.0 · Amira K. — Annual wellness patient, Downtown</div></div>
+    <div class="card"><div class="testi">“The video visit saved me a trip with a sick toddler. The doctor was kind, unhurried, and the prescription was ready in an hour.”</div><div class="testi-who">Rated 5.0 · Daniel R. — Parent, virtual visit</div></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="block" id="faq"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Questions</div><h2>Frequently asked</h2></div>
+  <div id="faqList"></div>
+</div></section>
+
+<!-- LOCATIONS -->
+<section class="block" id="locations"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Locations &amp; hours</div><h2>Three clinics, one record</h2><p>Your file follows you — book at any location and every VITA doctor sees the same notes.</p></div>
+  <div class="grid3" id="locGrid"></div>
+</div></section>
+
+<!-- PORTAL + FORMS -->
+<section class="block" id="portal"><div class="wrap">
+  <div class="grid2">
+    <div class="card">
+      <div class="eyebrow">Patient portal</div>
+      <h3 style="font-size:22px">Your care, in one place</h3>
+      <p>Appointments, test results, prescriptions, bills and messages with your doctor — all in the VITA portal app.</p>
+      <form id="portalForm" style="margin-top:16px">
+        <div class="field"><label for="portalEmail">Email</label><input id="portalEmail" type="email" required placeholder="you@example.com"/></div>
+        <div class="field"><label for="portalPass">Password</label><input id="portalPass" type="password" required placeholder="••••••••"/></div>
+        <button class="btn btn-primary" type="submit" style="width:100%"><svg class="btn-icon" aria-hidden="true"><use href="#icon-stetho"></use></svg><span>Log in to Portal</span></button>
+        <p id="portalMsg" style="font-size:14px;margin-top:10px"></p>
+      </form>
+    </div>
+    <div class="card" id="forms">
+      <div class="eyebrow">Patient forms</div>
+      <h3 style="font-size:22px">Fill these before your first visit</h3>
+      <p>Download, print and bring them along — or arrive 15 minutes early and fill them in the waiting room.</p>
+      <div style="display:grid;gap:10px;margin-top:16px">
+        <button class="btn btn-ghost" type="button" data-form="New Patient Intake Form">New Patient Intake Form</button>
+        <button class="btn btn-ghost" type="button" data-form="Medical History &amp; Consent Form">Medical History &amp; Consent</button>
+        <button class="btn btn-ghost" type="button" data-form="Insurance &amp; Billing Authorisation">Insurance &amp; Billing Authorisation</button>
+        <button class="btn btn-ghost" type="button" data-form="Medical Records Request">Medical Records Request</button>
+      </div>
+      <p style="font-size:13px;margin-top:14px">Also available: <a href="#book" data-nav="book">Pay a bill</a> · <a href="#doctors" data-nav="doctors">Request a prescription refill</a> · <a href="#visit" data-nav="visit">Refer a patient</a></p>
+    </div>
+  </div>
+
+  <div class="emergency">
+    <div style="display:flex;gap:10px;align-items:flex-start"><svg aria-hidden="true" style="width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-top:1px"><use href="#icon-alert"></use></svg><span><strong>Emergency?</strong> Chest pain, trouble breathing, stroke signs or a serious injury — do not book online. Call emergency services or go to the nearest emergency department now.</span></div>
+    <a class="btn" style="background:var(--red);color:#fff" href="tel:911">Call 911</a>
+  </div>
+</div></section>
+</div><!-- /page-visit -->
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <div style="font-weight:800;font-size:20px;color:#fff">VITA·CLINIC</div>
+      <p style="font-size:14px;max-width:34ch">Primary and specialist care — in clinic and on video. Demo website for design purposes; clinic details are sample content.</p>
+      <p style="font-size:14px"><a href="tel:+18005550142">(800) 555-0142</a><br/><a href="mailto:hello@vitaclinic.example">hello@vitaclinic.example</a></p>
+    </div>
+    <div><h4>Care</h4><ul><li><a href="#services" data-nav="services">Services &amp; prices</a></li><li><a href="#doctors" data-nav="doctors">Find a doctor</a></li><li><a href="#book" data-nav="book">Book an appointment</a></li><li><a href="#book" data-nav="book">Insurance checker</a></li></ul></div>
+    <div><h4>Patients</h4><ul><li><a href="#visit" data-nav="visit">Patient portal</a></li><li><a href="#visit" data-nav="visit">Patient forms</a></li><li><a href="#visit" data-nav="visit">FAQ</a></li><li><a href="#visit" data-nav="visit">Locations &amp; hours</a></li></ul></div>
+    <div><h4>Design references</h4><ul>
+      <li><a href="https://www.onemedical.com/" target="_blank" rel="noopener">One Medical</a></li>
+      <li><a href="https://my.clevelandclinic.org/" target="_blank" rel="noopener">Cleveland Clinic</a></li>
+      <li><a href="https://www.mayoclinic.org/" target="_blank" rel="noopener">Mayo Clinic</a></li>
+      <li><a href="https://nyulangone.org/" target="_blank" rel="noopener">NYU Langone</a></li>
+      <li><a href="https://www.mavenclinic.com/" target="_blank" rel="noopener">Maven Clinic</a></li>
+    </ul></div>
+  </div>
+  <p style="font-size:12px;margin-top:26px;opacity:.75">Structure follows the pattern shared by those reference sites: one booking action in the header and hero, services in patient language, doctor search, a visible insurance answer, FAQ, and locations in the footer. · Privacy &amp; HIPAA notice · Accessibility</p>
+</div></footer>
+
+<!-- FLOATING CHATBOT -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="Chat with VITA assistant" aria-expanded="false"><svg aria-hidden="true"><use href="#icon-stetho"></use></svg><span class="chat-dot" aria-hidden="true"></span></button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="VITA assistant chat">
+  <div class="chat-head">
+    <span class="chat-ava"><svg aria-hidden="true"><use href="#icon-stetho"></use></svg></span>
+    <div><b>VITA Assistant</b><span>Online · replies instantly</span></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat"><svg aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;display:block;margin:auto"><use href="#icon-close"></use></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-chips" id="chatChips">
+    <button class="chat-chip" type="button" data-q="What are your opening hours?">Opening hours</button>
+    <button class="chat-chip" type="button" data-q="How do I book an appointment?">Book a visit</button>
+    <button class="chat-chip" type="button" data-q="What services do you offer?">Services &amp; prices</button>
+    <button class="chat-chip" type="button" data-q="Where are your clinics?">Locations</button>
+    <button class="chat-chip" type="button" data-q="Do you accept my insurance?">Insurance</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask about hours, booking, services…" aria-label="Type your question" autocomplete="off"/>
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var SERVICES=[
+ {id:"wellness",icon:"icon-stetho",name:"Annual Wellness Visit",desc:"Full check-up, screenings and a plan for the year ahead.",price:120,dur:45},
+ {id:"primary",icon:"icon-cross",name:"Primary Care Visit",desc:"For new symptoms, ongoing conditions and everyday concerns.",price:85,dur:30},
+ {id:"virtual",icon:"icon-video",name:"Virtual Visit",desc:"Video visit for colds, rashes, refills and follow-ups.",price:55,dur:20},
+ {id:"heart",icon:"icon-heart",name:"Heart & Cardiology",desc:"Blood pressure, ECG, cholesterol and heart-risk review.",price:160,dur:40},
+ {id:"skin",icon:"icon-skin",name:"Skin & Dermatology",desc:"Moles, rashes, acne and anything on your skin that changed.",price:110,dur:30},
+ {id:"child",icon:"icon-child",name:"Children & Family",desc:"Gentle paediatric care, vaccinations and school health checks.",price:75,dur:30},
+ {id:"mental",icon:"icon-mental",name:"Mental Health",desc:"Unhurried support for anxiety, sleep, stress and low mood.",price:95,dur:50},
+ {id:"labs",icon:"icon-flask",name:"Labs & Vaccinations",desc:"Blood tests, flu shots and travel vaccines — results in the portal.",price:40,dur:15},
+ {id:"womens",icon:"icon-womens",name:"Women's Health",desc:"Screenings, contraception advice and menopause care.",price:105,dur:35}
+];
+var DOCTORS=[
+ {id:"chen",name:"Dr. Maya Chen",spec:"Primary Care",loc:"Downtown",rating:"4.9",reviews:412,next:"Today, 2:40 PM",langs:"English · Mandarin"},
+ {id:"okafor",name:"Dr. James Okafor",spec:"Heart & Cardiology",loc:"Downtown",rating:"4.8",reviews:268,next:"Tomorrow, 9:10 AM",langs:"English"},
+ {id:"patel",name:"Dr. Priya Patel",spec:"Children & Family",loc:"Riverside",rating:"5.0",reviews:521,next:"Today, 4:15 PM",langs:"English · Hindi · Urdu"},
+ {id:"novak",name:"Dr. Elena Novak",spec:"Skin & Dermatology",loc:"Riverside",rating:"4.9",reviews:344,next:"Tomorrow, 11:30 AM",langs:"English · Czech"},
+ {id:"hassan",name:"Dr. Omar Hassan",spec:"Mental Health",loc:"Virtual",rating:"4.9",reviews:297,next:"Today, 6:00 PM (video)",langs:"English · Arabic"},
+ {id:"garcia",name:"Dr. Sofia Garcia",spec:"Women's Health",loc:"Downtown",rating:"4.9",reviews:389,next:"Tomorrow, 10:20 AM",langs:"English · Spanish"},
+ {id:"kim",name:"Dr. Daniel Kim",spec:"Primary Care",loc:"Riverside",rating:"4.8",reviews:231,next:"Today, 3:30 PM",langs:"English · Korean"},
+ {id:"ali",name:"Dr. Fatima Ali",spec:"Primary Care",loc:"Virtual",rating:"4.9",reviews:356,next:"Today, 7:20 PM (video)",langs:"English · Urdu"}
+];
+var INSURERS=["Aetna","Blue Cross Blue Shield","Cigna","UnitedHealthcare","Humana","Kaiser Permanente","Anthem","Medicare","Medicaid","Oscar Health","Ambetter","Molina Healthcare","Self-pay (no insurance)","VITA Membership — $99/yr"];
+var FAQS=[
+ ["How fast can I be seen?","Same-day slots open every morning at 7:00 for primary care and virtual visits. Specialist appointments are usually available within 2–3 days."],
+ ["What does a visit cost if I have no insurance?","Every service card on this page lists its self-pay price — that is the full price, including the consultation. Labs are priced before they are ordered, and the optional $99/year membership includes messaging and standard labs."],
+ ["Do you offer video visits?","Yes — virtual visits run 7 days a week, 8:00–20:00, for colds, rashes, refills, follow-ups and mental health. If the doctor needs to examine you in person, the follow-up in clinic is booked free of extra booking fees."],
+ ["Which insurance plans do you accept?","Use the insurance checker above — we accept 30+ plans including Aetna, Cigna, UnitedHealthcare, Blue Cross Blue Shield and Medicare. If your plan is not listed, call us; new plans are added monthly."],
+ ["How do I get my test results?","Results appear in the patient portal, usually within 24 hours, with a short plain-English note from your doctor. Anything urgent is always a phone call, never just a message."],
+ ["Can I change or cancel my appointment?","Yes — call (800) 555-0142 with your booking reference, or use the portal. Changes are free up to 2 hours before your slot."],
+ ["What should I bring to my first visit?","Your ID, insurance card (if you have one), a list of medicines you take, and the intake forms from the Forms section — or arrive 15 minutes early and fill them here."]
+];
+var LOCATIONS=[
+ {name:"VITA Downtown",addr:"214 Mercer Street",phone:"(800) 555-0142",note:"Flagship clinic · labs & imaging on site",hours:[["Mon – Fri","7:30 AM – 8:00 PM"],["Saturday","9:00 AM – 5:00 PM"],["Sunday","Virtual only"]]},
+ {name:"VITA Riverside",addr:"88 Riverwalk Avenue",phone:"(800) 555-0143",note:"Family & children's clinic · free parking",hours:[["Mon – Fri","8:00 AM – 7:00 PM"],["Saturday","9:00 AM – 5:00 PM"],["Sunday","Closed"]]},
+ {name:"VITA Virtual",addr:"Video visits, everywhere",phone:"(800) 555-0144",note:"Doctors licensed in all 50 states",hours:[["Mon – Sun","8:00 AM – 8:00 PM"],["Urgent messaging","24 / 7"],["Holidays","8:00 AM – 2:00 PM"]]}
+];
+
+/* --- Multi-page navigation --- */
+var PAGES=["home","services","doctors","book","visit"];
+function showPage(name,anchor){
+  if(PAGES.indexOf(name)<0) name="home";
+  PAGES.forEach(function(pg){var el=document.getElementById("page-"+pg); if(el) el.classList.toggle("active",pg===name)});
+  $$("[data-nav]").forEach(function(a){a.classList.toggle("active",a.getAttribute("data-nav")===name)});
+  if(anchor){var t=document.getElementById(anchor); if(t){t.scrollIntoView(); return}}
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function pageFromHash(){
+  var h=(location.hash||"#home").replace("#","").replace("/","");
+  if(h==="insurance") return {page:"book",anchor:"insurance"};
+  if(h==="locations"||h==="faq"||h==="portal"||h==="forms") return {page:"visit",anchor:null};
+  if(h==="top"||h==="") return {page:"home"};
+  return {page:h};
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a[data-nav]"):null;
+  if(!a) return;
+  e.preventDefault();
+  var pg=a.getAttribute("data-nav");
+  if(location.hash!=="#"+pg){try{history.pushState(null,"","#"+pg)}catch(err){location.hash=pg}}
+  showPage(pg);
+});
+window.addEventListener("hashchange",function(){var r=pageFromHash();showPage(r.page,r.anchor)});
+window.addEventListener("popstate",function(){var r=pageFromHash();showPage(r.page,r.anchor)});
+function decorateBtns(scope){
+  (scope||document).querySelectorAll(".btn").forEach(function(b){
+    if(b.querySelector(".btn-icon")) return;
+    var s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    s.setAttribute("class","btn-icon"); s.setAttribute("aria-hidden","true");
+    var u=document.createElementNS("http://www.w3.org/2000/svg","use");
+    u.setAttribute("href","#icon-stetho"); s.appendChild(u);
+    b.insertBefore(s,b.firstChild);
+  });
+}
+function $(s){return document.querySelector(s)} function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function initials(n){return n.replace("Dr. ","").split(" ").map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()}
+
+/* services */
+$("#serviceGrid").innerHTML=SERVICES.map(function(s){return '<button type="button" class="card svc" data-svc="'+s.id+'"><div class="icon"><svg aria-hidden="true"><use href="#'+s.icon+'"></use></svg></div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price">Self-pay $'+s.price+' · '+s.dur+' min</div></button>'}).join("");
+$$("#serviceGrid .svc").forEach(function(b){b.addEventListener("click",function(){ $("#bkService").value=b.getAttribute("data-svc"); bk.service=b.getAttribute("data-svc"); renderBkDoctors(); if(location.hash!=="#book")history.pushState(null,"","#book"); showPage("book"); toast("Service selected — now pick your doctor."); })});
+
+/* triage */
+var TRIAGE={virtual:{t:"Start with a Virtual Visit",d:"This can usually be handled on video today. Book a Virtual Visit and a doctor will see you within a few hours — if an in-person exam is needed, we will book it for you at no extra booking fee.",cta:"Book a Virtual Visit",svc:"virtual"},clinic:{t:"Book an In-Clinic Visit",d:"This needs a hands-on examination. Book a Primary Care visit at Downtown or Riverside — same-day slots open at 7:00 AM.",cta:"Book an Appointment",svc:"primary"},urgent:{t:"Get Emergency Care Now",d:"These symptoms can be serious. Do not wait for an appointment — call 911 or go to the nearest emergency department immediately.",cta:"Call 911",svc:""}};
+$("#symptomSel").addEventListener("change",function(){var v=this.value,r=$("#triageResult");if(!v||!TRIAGE[v]){r.classList.remove("show");return}var t=TRIAGE[v];r.innerHTML="<strong style='font-size:18px'>"+t.t+"</strong><p style='margin:8px 0 14px'>"+t.d+"</p>"+(t.svc?'<button type="button" class="btn btn-light btn-sm" id="triageBook">'+t.cta+'</button>':'<a class="btn btn-light btn-sm" href="tel:911">Call 911</a>');r.classList.add("show");decorateBtns(r);var b=$("#triageBook");if(b)b.addEventListener("click",function(){$("#bkService").value=t.svc;bk.service=t.svc;renderBkDoctors();if(location.hash!=="#book")history.pushState(null,"","#book");showPage("book");toast("Service selected — complete your booking.")})});
+
+/* doctors */
+var locFilter="all";
+function renderDoctors(){var q=($("#docSearch").value||"").toLowerCase();var list=DOCTORS.filter(function(d){var okLoc=locFilter==="all"||d.loc===locFilter;var okQ=!q||(d.name+" "+d.spec+" "+d.loc).toLowerCase().indexOf(q)>-1;return okLoc&&okQ});$("#docGrid").innerHTML=list.map(function(d){return '<article class="card doc"><div class="avatar">'+initials(d.name)+'</div><div style="flex:1"><h3 style="margin:0">'+d.name+'</h3><div class="stars">Rated '+d.rating+' / 5 <span style="color:var(--muted)">('+d.reviews+' reviews)</span></div><div class="meta">'+d.spec+' · '+d.loc+' clinic<br/>Languages: '+d.langs+'</div><span class="avail">Next: '+d.next+'</span><div style="margin-top:12px"><button type="button" class="btn btn-primary btn-sm" data-bookdoc="'+d.id+'">Book with '+d.name.split(" ")[1]+'</button></div></div></article>'}).join("");$("#docEmpty").classList.toggle("hidden",list.length>0);decorateBtns($("#docGrid"));$$("#docGrid [data-bookdoc]").forEach(function(b){b.addEventListener("click",function(){pickDoctor(b.getAttribute("data-bookdoc"));if(location.hash!=="#book")history.pushState(null,"","#book");showPage("book");toast("Doctor selected — choose your date and time.")})})}
+$("#docSearch").addEventListener("input",renderDoctors);
+$$(".chip[data-loc]").forEach(function(c){c.addEventListener("click",function(){$$(".chip[data-loc]").forEach(function(x){x.classList.remove("active")});c.classList.add("active");locFilter=c.getAttribute("data-loc");renderDoctors()})});
+renderDoctors();
+
+/* booking */
+var bk={step:1,service:"wellness",doctor:"chen",visit:"In clinic",date:"",time:""};
+var svcSel=$("#bkService");svcSel.innerHTML=SERVICES.map(function(s){return '<option value="'+s.id+'">'+s.name+' — $'+s.price+' · '+s.dur+' min</option>'}).join("");
+svcSel.addEventListener("change",function(){bk.service=this.value;renderBkDoctors()});
+function docsForService(){var map={"wellness":["chen","kim","ali"],"primary":["chen","kim","ali"],"virtual":["hassan","ali","chen"],"heart":["okafor"],"skin":["novak"],"child":["patel"],"mental":["hassan"],"labs":["chen","patel","kim"],"womens":["garcia"]};return (map[bk.service]||DOCTORS.map(function(d){return d.id})).map(function(id){return DOCTORS.filter(function(d){return d.id===id})[0]}).filter(Boolean)}
+function renderBkDoctors(){var docs=docsForService();if(!docs.some(function(d){return d.id===bk.doctor}))bk.doctor=docs[0].id;$("#bkDoctors").innerHTML=docs.map(function(d){return '<button type="button" class="opt'+(d.id===bk.doctor?" sel":"")+'" data-bkdoc="'+d.id+'"><strong>'+d.name+'</strong><small>'+d.spec+' · '+d.loc+' · Rated '+d.rating+'</small></button>'}).join("");$$("#bkDoctors .opt").forEach(function(o){o.addEventListener("click",function(){bk.doctor=o.getAttribute("data-bkdoc");renderBkDoctors()})})}
+function pickDoctor(id){bk.doctor=id;var d=DOCTORS.filter(function(x){return x.id===id})[0];var rev={};Object.keys({"wellness":1}).forEach(function(){});for(var k in {"Heart & Cardiology":"heart","Skin & Dermatology":"skin","Children & Family":"child","Mental Health":"mental","Women's Health":"womens","Primary Care":"primary"})rev[k]= {"Heart & Cardiology":"heart","Skin & Dermatology":"skin","Children & Family":"child","Mental Health":"mental","Women's Health":"womens","Primary Care":"primary"}[k];var sid=rev[d.spec]||"primary";bk.service=sid;svcSel.value=sid;renderBkDoctors()}
+renderBkDoctors();
+$$("#bkVisit .slot").forEach(function(s){s.addEventListener("click",function(){$$("#bkVisit .slot").forEach(function(x){x.classList.remove("sel")});s.classList.add("sel");bk.visit=s.getAttribute("data-v")})});
+/* dates + times */
+var days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],mons=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var dateObjs=[];(function(){var now=new Date();for(var i=0;i<14;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);dateObjs.push(d)}})();
+function fmtDate(d){return days[d.getDay()]+", "+mons[d.getMonth()]+" "+d.getDate()}
+$("#bkDates").innerHTML=dateObjs.map(function(d,i){return '<button type="button" class="slot" data-date="'+i+'">'+(i===0?"Today · ":"")+fmtDate(d)+'</button>'}).join("");
+$$("#bkDates .slot").forEach(function(s){s.addEventListener("click",function(){$$("#bkDates .slot").forEach(function(x){x.classList.remove("sel")});s.classList.add("sel");bk.date=fmtDate(dateObjs[+s.getAttribute("data-date")]);bk.dateObj=dateObjs[+s.getAttribute("data-date")];renderTimes(+s.getAttribute("data-date"))})});
+var TIMES=["8:00 AM","8:40 AM","9:20 AM","10:00 AM","10:40 AM","11:20 AM","1:00 PM","1:40 PM","2:20 PM","3:00 PM","3:40 PM","4:20 PM","5:00 PM","6:00 PM"];
+function renderTimes(di){var taken=function(t){return ((di*7+t.length*3)%5===0)};$("#bkTimes").innerHTML=TIMES.map(function(t){return '<button type="button" class="slot" data-time="'+t+'" '+(taken(t)?"disabled":"")+'>'+t+'</button>'}).join("");bk.time="";$$("#bkTimes .slot:not(:disabled)").forEach(function(s){s.addEventListener("click",function(){$$("#bkTimes .slot").forEach(function(x){x.classList.remove("sel")});s.classList.add("sel");bk.time=s.getAttribute("data-time")})})}
+renderTimes(0);
+/* insurance select in booking */
+$("#bkIns").innerHTML=INSURERS.map(function(x){return "<option>"+x+"</option>"}).join("");
+function svcName(){return SERVICES.filter(function(s){return s.id===bk.service})[0].name}
+function docName(){return DOCTORS.filter(function(d){return d.id===bk.doctor})[0].name}
+function goStep(n){bk.step=n;$$("[data-pane]").forEach(function(p){p.classList.toggle("hidden",+p.getAttribute("data-pane")!==n)});$$("[data-stepdot]").forEach(function(s){var k=+s.getAttribute("data-stepdot");s.classList.toggle("on",k===n);s.classList.toggle("done",k<n)});$("#bkNav").classList.toggle("hidden",n===4);$("#bkBack").style.visibility=n===1?"hidden":"visible";var nx=$("#bkNext span"); if(nx) nx.textContent=n===3?"Confirm Booking":"Continue →";}
+$("#bkBack").addEventListener("click",function(){if(bk.step>1)goStep(bk.step-1)});
+$("#bkNext").addEventListener("click",function(){
+ if(bk.step===1){goStep(2);return}
+ if(bk.step===2){if(!bk.date||!bk.time){toast("Please pick a date and a time first.");return}goStep(3);return}
+ if(bk.step===3){
+   var nm=$("#bkName").value.trim(),ph=$("#bkPhone").value.trim();
+   if(!nm||!ph){toast("Please add your name and phone number so we can confirm your visit.");return}
+   bk.name=nm;bk.ref="VITA-"+Math.floor(1000+Math.random()*9000);
+   $("#cfRef").textContent=bk.ref;
+   $("#cfSummary").innerHTML="<strong>"+svcName()+"</strong> with <strong>"+docName()+"</strong><br/>"+bk.date+" at "+bk.time+" · "+bk.visit+"<br/>Patient: "+nm+" · "+ph+( $("#bkEmail").value.trim()? " · "+$("#bkEmail").value.trim():"")+"<br/>Insurance: "+$("#bkIns").value;
+   goStep(4);toast("Appointment confirmed — reference "+bk.ref);return}
+});
+$("#againBtn").addEventListener("click",function(){goStep(1)});
+$("#icsBtn").addEventListener("click",function(){
+ if(!bk.dateObj){toast("Booking details missing — please book again.");return}
+ function p(n){return (n<10?"0":"")+n} var d=new Date(bk.dateObj);var parts=bk.time.split(/[: ]/);var h=+parts[0]%12;if(/PM/.test(bk.time)&&parts[0]!=="12")h+=12;if(/AM/.test(bk.time)&&parts[0]==="12")h=0;d.setHours(h,+parts[1],0,0);var e=new Date(d.getTime()+30*60000);
+ function f(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())+"T"+p(x.getHours())+p(x.getMinutes())+"00"}
+ var ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:"+bk.ref+"@vitaclinic.example","DTSTART:"+f(d),"DTEND:"+f(e),"SUMMARY:VITA Clinic — "+svcName()+" with "+docName(),"DESCRIPTION:Booking reference "+bk.ref+". Arrive 10 minutes early with ID and insurance card.","LOCATION:"+(bk.visit==="Video visit"?"Video visit":"VITA Clinic"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=bk.ref+"-appointment.ics";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Calendar file downloaded.");
+});
+goStep(1);
+decorateBtns(document);
+(function(){var r=pageFromHash();showPage(r.page,r.anchor)})();
+
+/* insurance checker */
+function renderIns(q){q=(q||"").toLowerCase();var list=INSURERS.filter(function(x){return !q||x.toLowerCase().indexOf(q)>-1});$("#insList").innerHTML=list.map(function(x){return '<div class="ins-item">'+x+'<span>Accepted</span></div>'}).join("");$("#insEmpty").classList.toggle("hidden",list.length>0)}
+$("#insSearch").addEventListener("input",function(){renderIns(this.value)});renderIns("");
+
+/* faq */
+$("#faqList").innerHTML=FAQS.map(function(f){return '<details class="faq"><summary>'+f[0]+'<span aria-hidden="true">+</span></summary><div class="body">'+f[1]+'</div></details>'}).join("");
+
+/* locations */
+$("#locGrid").innerHTML=LOCATIONS.map(function(l){return '<div class="card loc"><h3>'+l.name+'</h3><p>'+l.addr+'<br/><a href="tel:+18005550142">'+l.phone+'</a><br/><em>'+l.note+'</em></p><div class="hours">'+l.hours.map(function(h){return "<div><span>"+h[0]+"</span><strong>"+h[1]+"</strong></div>"}).join("")+'</div><div style="margin-top:14px"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+encodeURIComponent("clinic "+l.addr)+'">Get Directions</a></div></div>'}).join("");
+
+/* portal + forms */
+$("#portalForm").addEventListener("submit",function(e){e.preventDefault();var m=$("#portalMsg");m.style.color="var(--green)";m.textContent="Demo portal: sign-in is disabled on this sample site. In the live clinic, this is where appointments, results, refills and bills appear after login.";toast("Demo portal — sign-in disabled on this sample site.")});
+$$("[data-form]").forEach(function(b){b.addEventListener("click",function(){var name=b.getAttribute("data-form").replace(/&amp;/g,"&");var txt="VITA·CLINIC — "+name+"\n"+"=".repeat(40)+"\n\nFull name: ______________________________\nDate of birth: __________________________\nPhone: __________________________________\nEmail: __________________________________\nInsurance: ______________________________\n\nReason for visit / notes:\n________________________________________\n________________________________________\n\nSignature: __________________  Date: __________\n\nBring this form, your ID and your insurance card to your appointment.\nQuestions? Call (800) 555-0142.";var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=name.replace(/[^a-z0-9]+/gi,"-")+".txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Form downloaded: "+name)})});
+
+/* home symptom guide (mirrors the Services page triage) */
+$("#symptomSelHome").addEventListener("change",function(){var v=this.value,r=$("#triageResultHome");if(!v||!TRIAGE[v]){r.classList.remove("show");return}var t=TRIAGE[v];r.innerHTML="<strong style='font-size:18px'>"+t.t+"</strong><p style='margin:8px 0 14px'>"+t.d+"</p>"+(t.svc?'<button type="button" class="btn btn-light btn-sm" id="triageBookHome">'+t.cta+'</button>':'<a class="btn btn-light btn-sm" href="tel:911">Call 911</a>');r.classList.add("show");decorateBtns(r);var b=$("#triageBookHome");if(b)b.addEventListener("click",function(){$("#bkService").value=t.svc;bk.service=t.svc;renderBkDoctors();if(location.hash!=="#book")history.pushState(null,"","#book");showPage("book");toast("Service selected — complete your booking.")})});
+
+/* --- Floating chatbot --- */
+var chatOpened=false;
+function chatAdd(text,who,navPage,navLabel){
+  var body=$("#chatBody");var d=document.createElement("div");d.className="chat-msg "+who;d.textContent=text;
+  if(navPage){var btn=document.createElement("button");btn.type="button";btn.className="chat-link";btn.textContent=navLabel||"Open page →";btn.addEventListener("click",function(){if(location.hash!=="#"+navPage)history.pushState(null,"","#"+navPage);showPage(navPage);toggleChat(false)});d.appendChild(document.createElement("br"));d.appendChild(btn)}
+  body.appendChild(d);body.scrollTop=body.scrollHeight;return d;
+}
+function botReply(raw){
+  var q=(raw||"").toLowerCase();
+  if(/(emergency|chest pain|breath|911|stroke|bleeding)/.test(q)) return {t:"That sounds urgent — please do not wait for an appointment. Call 911 or go to the nearest emergency department now. For anything less urgent, I can help you book a visit."};
+  if(/(hour|open|close|when|timing)/.test(q)) return {t:"Our hours:\n• Downtown — Mon–Fri 7:30 AM–8:00 PM, Sat 9:00 AM–5:00 PM\n• Riverside — Mon–Fri 8:00 AM–7:00 PM, Sat 9:00 AM–5:00 PM\n• Virtual visits — every day 8:00 AM–8:00 PM, urgent messaging 24/7",p:"visit",l:"See locations & hours →"};
+  if(/(book|appointment|visit|schedule|slot)/.test(q)) return {t:"Booking takes about a minute in 4 short steps: pick a service and doctor, choose a date and time, add your details, and you get a booking reference right away. Same-day slots open every morning at 7:00 AM.",p:"book",l:"Book an appointment →"};
+  if(/(service|offer|treatment|cardiology|heart|skin|dermat|child|paediatric|pediatric|mental|lab|vaccin|women|wellness|check)/.test(q)) return {t:"We offer 9 services, each with its self-pay price shown up front:\n"+SERVICES.map(function(s){return "• "+s.name+" — $"+s.price}).join("\n"),p:"services",l:"View all services →"};
+  if(/(price|cost|pay|fee|much)/.test(q)) return {t:"Every service lists its full self-pay price before you book — for example a Primary Care Visit is $85, a Virtual Visit is $55 and an Annual Wellness Visit is $120. No surprise bills afterwards.",p:"services",l:"See services & prices →"};
+  if(/(where|location|address|clinic|direction|parking)/.test(q)) return {t:"We have 3 clinics:\n• VITA Downtown — 214 Mercer Street\n• VITA Riverside — 88 Riverwalk Avenue (free parking)\n• VITA Virtual — video visits, everywhere\nYour record follows you to any of them.",p:"visit",l:"See locations →"};
+  if(/(insurance|insurer|aetna|cigna|united|blue cross|medicare|cover)/.test(q)) return {t:"We accept 30+ plans, including Aetna, Blue Cross Blue Shield, Cigna, UnitedHealthcare, Humana, Medicare and Medicaid. You can check your exact plan in the insurance checker on the booking page.",p:"book",l:"Check my insurance →"};
+  if(/(doctor|dr\.|specialist|who)/.test(q)) return {t:"We have 8 doctors listed — primary care, cardiology, dermatology, children's care, mental health and women's health. You can search by name or specialty and book straight from a profile.",p:"doctors",l:"Find a doctor →"};
+  if(/(virtual|video|online|tele)/.test(q)) return {t:"Yes — virtual video visits run 7 days a week, 8:00 AM–8:00 PM, for colds, rashes, refills, follow-ups and mental health. A Virtual Visit costs $55 self-pay.",p:"book",l:"Book a virtual visit →"};
+  if(/(phone|call|contact|number|email)/.test(q)) return {t:"You can reach us at (800) 555-0142 or hello@vitaclinic.example. Urgent messaging through the patient portal is answered 24/7."};
+  if(/(hi|hello|hey|salam|assalam)/.test(q)) return {t:"Hello! I can help with opening hours, booking an appointment, services and prices, doctors, locations and insurance. What would you like to know?"};
+  if(/(thank|shukria)/.test(q)) return {t:"You are welcome! Anything else — hours, booking, services or locations?"};
+  return {t:"I can help with opening hours, booking an appointment, services and prices, finding a doctor, locations and insurance. Try one of the quick options below, or rephrase your question."};
+}
+function chatAsk(text){
+  if(!text||!text.trim())return;
+  chatAdd(text.trim(),"me");
+  var r=botReply(text);
+  setTimeout(function(){chatAdd(r.t,"bot",r.p,r.l)},320);
+}
+function toggleChat(open){
+  var panel=$("#chatPanel"),fab=$("#chatFab");
+  var willOpen=(typeof open==="boolean")?open:!panel.classList.contains("open");
+  panel.classList.toggle("open",willOpen);fab.setAttribute("aria-expanded",willOpen?"true":"false");
+  if(willOpen&&!chatOpened){chatOpened=true;chatAdd("Hi, I am the VITA assistant. Ask me about opening hours, booking, services and prices, doctors, locations or insurance — or tap a quick option below.","bot")}
+  if(willOpen){var inp=$("#chatInput");if(inp)setTimeout(function(){try{inp.focus()}catch(e){}},80)}
+}
+$("#chatFab").addEventListener("click",function(){toggleChat()});
+$("#chatClose").addEventListener("click",function(){toggleChat(false)});
+$("#chatForm").addEventListener("submit",function(e){e.preventDefault();var inp=$("#chatInput");chatAsk(inp.value);inp.value=""});
+$$("#chatChips .chat-chip").forEach(function(c){c.addEventListener("click",function(){chatAsk(c.getAttribute("data-q"))})});
+
+/* --- Soft entrance sound (Web Audio, no file needed) --- */
+var _vitaAudioCtx=null;
+function playVitaGateSound(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!_vitaAudioCtx) _vitaAudioCtx=new AC();
+    var ctx=_vitaAudioCtx;
+    if(ctx.state==="suspended"){ var p=ctx.resume(); if(p&&p.catch) p.catch(function(){}); }
+    var t=ctx.currentTime;
+    var master=ctx.createGain();
+    master.gain.setValueAtTime(0.0001,t);
+    master.gain.exponentialRampToValueAtTime(0.16,t+0.018);
+    master.gain.exponentialRampToValueAtTime(0.0001,t+0.62);
+    master.connect(ctx.destination);
+    /* soft "tak" — short, warm click at the very start */
+    var tak=ctx.createOscillator(); tak.type="triangle";
+    tak.frequency.setValueAtTime(620,t);
+    tak.frequency.exponentialRampToValueAtTime(340,t+0.07);
+    var takGain=ctx.createGain();
+    takGain.gain.setValueAtTime(0.55,t);
+    takGain.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+    tak.connect(takGain); takGain.connect(master);
+    tak.start(t); tak.stop(t+0.10);
+    /* gentle rising chime as the gate slides up */
+    var o1=ctx.createOscillator(); o1.type="sine";
+    o1.frequency.setValueAtTime(784,t+0.02);
+    o1.frequency.exponentialRampToValueAtTime(1046.5,t+0.28);
+    var g1=ctx.createGain();
+    g1.gain.setValueAtTime(0.0001,t+0.02);
+    g1.gain.exponentialRampToValueAtTime(0.85,t+0.06);
+    g1.gain.exponentialRampToValueAtTime(0.0001,t+0.58);
+    o1.connect(g1); g1.connect(master);
+    o1.start(t+0.02); o1.stop(t+0.62);
+    var o2=ctx.createOscillator(); o2.type="sine";
+    o2.frequency.setValueAtTime(1318.5,t+0.09);
+    var g2=ctx.createGain();
+    g2.gain.setValueAtTime(0.0001,t+0.09);
+    g2.gain.exponentialRampToValueAtTime(0.32,t+0.14);
+    g2.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+    o2.connect(g2); g2.connect(master);
+    o2.start(t+0.09); o2.stop(t+0.60);
+  }catch(e){}
+}
+
+/* --- Entrance gate --- */
+(function(){
+  var gate=document.getElementById("gate"),btn=document.getElementById("gateBtn");
+  if(!gate||!btn){document.body.classList.remove("gate-locked");document.body.classList.add("entered");return}
+  try{btn.focus()}catch(e){}
+  btn.addEventListener("click",function(){
+    if(gate.classList.contains("open"))return;
+    playVitaGateSound();
+    gate.classList.add("open");
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function(){
+      gate.classList.add("gone");
+      document.body.classList.remove("gate-locked");
+      document.body.classList.add("entered");
+      window.scrollTo({top:0,behavior:"auto"});
+    },reduce?60:740);
+  });
+})();
+</script>
+</body>
+</html>
